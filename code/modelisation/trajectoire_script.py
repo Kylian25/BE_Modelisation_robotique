@@ -8,12 +8,12 @@ import matplotlib.pyplot as plt
 # %%
 A = np.array([0,0,5]) 
 B = np.array([1,-2,0.4])
-Va = np.array([0.2,0,0])
+Va = np.array([0.2,0,1])
 Vb = np.array([0.5,0,0])
-Ka = np.array([0,0,0])
-Kb = np.array([0,0,0])
+Ka = np.array([0.1,0,0])
+Kb = np.array([0,0.2,0])
 
-tf = 10 #s
+tf = 3 #s
 t = np.linspace(0,tf,tf*100)
 
 # %%
@@ -66,11 +66,11 @@ def traj(A,B,Va,Vb,Ka,Kb,t,tf):
     pos[0]=(pos_x)
     vit[0]=(vit_x)
     acc[0]=(acc_x)
-    pos[0]=(pos_y)
+    pos[1]=(pos_y)
     vit[1]=(vit_y)
-    acc[2]=(acc_y)
-    pos[0]=(pos_z)
-    vit[1]=(vit_z)
+    acc[1]=(acc_y)
+    pos[2]=(pos_z)
+    vit[2]=(vit_z)
     acc[2]=(acc_z)
 
     return pos,vit,acc
@@ -125,5 +125,70 @@ def plot_traj(A,B,Va,Vb,Ka,Kb,temps,tf):
 
 # %%
 plot_traj(A,B,Va,Vb,Ka,Kb,t,tf)
+
+# %%
+position, vitesse, acceleration = traj(A,B,Va,Vb,Ka,Kb,t,tf)
+print(position)
+
+def plot_courbes_traj(pos, vit, accel):
+
+    t = np.linspace(0,len(pos[0])/100, len(pos[0]))
+
+    plt.figure(figsize=(8,8))
+    # X
+    plt.subplot(311)
+    plt.title("Courbes (x)")
+    plt.plot(t, pos[0], label='Position x')
+    plt.grid()
+    plt.legend()
+    plt.subplot(312)
+    plt.plot(t,vit[0], label='Vitesse x')
+    plt.grid()
+    plt.legend()
+    plt.subplot(313)
+    plt.plot(t,accel[0], label='Accélération x')
+    plt.xlabel("temps (s)")
+    plt.grid()
+    plt.legend()
+    #plt.tight_layout()
+    plt.show()
+
+    plt.figure(figsize=(8,8))
+    # Y
+    plt.subplot(311)
+    plt.title("Courbes (y)")
+    plt.plot(t, pos[1], label='Position y')
+    plt.grid()
+    plt.legend()
+    plt.subplot(312)
+    plt.plot(t,vit[1], label='Vitesse y')
+    plt.grid()
+    plt.legend()
+    plt.subplot(313)
+    plt.plot(t,accel[1], label='Accélération y')
+    plt.grid()
+    plt.legend()
+    #plt.tight_layout()
+    plt.show()
+
+    plt.figure(figsize=(8,8))
+    # Z
+    plt.subplot(311)
+    plt.title("Courbes (z)")
+    plt.plot(t, pos[2], label='Position z')
+    plt.grid()
+    plt.legend()
+    plt.subplot(312)
+    plt.plot(t,vit[2], label='Vitesse z')
+    plt.grid()
+    plt.legend()
+    plt.subplot(313)
+    plt.plot(t,accel[2], label='Accélération z')
+    plt.grid()
+    plt.legend()
+    #plt.tight_layout()
+    plt.show()
+
+plot_courbes_traj(position, vitesse, acceleration)
 
 
