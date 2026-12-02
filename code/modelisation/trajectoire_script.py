@@ -7,11 +7,11 @@ import matplotlib.pyplot as plt
 
 # %%
 A = np.array([0,0,5]) 
-B = np.array([1,-2,0.4])
-Va = np.array([0.2,0,1])
-Vb = np.array([0.5,0,0])
-Ka = np.array([0.1,0,0])
-Kb = np.array([0,0.2,0])
+B = np.array([1,-2,-1])
+Va = np.array([0.5,0.5,0.5])
+Vb = np.array([0.5,0,0.5])
+Ka = np.array([0,0,0])
+Kb = np.array([0,0,0])
 
 tf = 3 #s
 t = np.linspace(0,tf,tf*100)
@@ -128,7 +128,6 @@ plot_traj(A,B,Va,Vb,Ka,Kb,t,tf)
 
 # %%
 position, vitesse, acceleration = traj(A,B,Va,Vb,Ka,Kb,t,tf)
-print(position)
 
 def plot_courbes_traj(pos, vit, accel):
 
@@ -190,5 +189,44 @@ def plot_courbes_traj(pos, vit, accel):
     plt.show()
 
 plot_courbes_traj(position, vitesse, acceleration)
+
+# %%
+def plot_courbes_traj_stack(pos, vit, accel):
+
+    t = np.linspace(0,len(pos[0])/100, len(pos[0]))
+
+    plt.figure()
+    # X
+    plt.title("Position")
+    plt.plot(t, pos[0], label='Position x')
+    plt.plot(t, pos[1], label='Position y', c='g')
+    plt.plot(t, pos[2], label='Position z', c='orange')
+    plt.xlabel("temps (s)")
+    plt.grid(alpha=0.5)
+    plt.legend()
+    plt.show()
+
+    plt.figure()
+    plt.title("Vitesse")
+    plt.plot(t,vit[0], label='Vitesse x')
+    plt.plot(t, vit[1], label='Vitesse y', c='g')
+    plt.plot(t, vit[2], label='Vitesse z', c='orange')
+    plt.xlabel("temps (s)")
+    plt.grid()
+    plt.legend()
+    plt.show()
+
+    plt.figure()
+    plt.title("Accélération")
+    plt.plot(t,accel[0], label='Accélération x')
+    plt.plot(t, accel[1], label='Accélération y', c='g')
+    plt.plot(t, accel[2], label='Accélération z', c='orange')
+    plt.xlabel("temps (s)")
+    plt.grid()
+    plt.legend()
+    plt.show()
+
+
+plot_courbes_traj_stack(position, vitesse, acceleration)
 
 
