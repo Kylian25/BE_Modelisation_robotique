@@ -124,7 +124,6 @@ def plot_traj(A,B,Va,Vb,Ka,Kb,temps,tf):
 
 
 # %%
-plot_traj(A,B,Va,Vb,Ka,Kb,t,tf)
 
 # %%
 position, vitesse, acceleration = traj(A,B,Va,Vb,Ka,Kb,t,tf)
@@ -188,7 +187,6 @@ def plot_courbes_traj(pos, vit, accel):
     #plt.tight_layout()
     plt.show()
 
-plot_courbes_traj(position, vitesse, acceleration)
 
 # %%
 def plot_courbes_traj_stack(pos, vit, accel):
@@ -227,6 +225,5 @@ def plot_courbes_traj_stack(pos, vit, accel):
     plt.show()
 
 
-plot_courbes_traj_stack(position, vitesse, acceleration)
 
 

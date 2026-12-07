@@ -188,11 +188,11 @@ def q_model_to_q_simu(q_model):
     # Conversion des angles du modèle vers les angles de la simulation
     q_simu = np.zeros_like(q_model, dtype=float) # duplique q_model mais avec des 0
     q_simu[0] = q_model[0] - OFFSETS_ROB_TO_MOD[0]  # Rapport pr joint 1
-    q_simu[1] = q_model[1] - OFFSETS_ROB_TO_MOD[0]  # idem pr j2
-    q_simu[2] = q_model[2] - OFFSETS_ROB_TO_MOD[0]  # idem pr j3
-    q_simu[3] = q_model[3] - OFFSETS_ROB_TO_MOD[0]  # idem pr j4
-    q_simu[4] = q_model[4] - OFFSETS_ROB_TO_MOD[0]  # idem pr j5
-    q_simu[5] = q_model[5] - OFFSETS_ROB_TO_MOD[0]  # idem pr j6
+    q_simu[1] = q_model[1] - OFFSETS_ROB_TO_MOD[1]  # idem pr j2
+    q_simu[2] = q_model[2] - OFFSETS_ROB_TO_MOD[2]  # idem pr j3
+    q_simu[3] = q_model[3] - OFFSETS_ROB_TO_MOD[3]  # idem pr j4
+    q_simu[4] = q_model[4] - OFFSETS_ROB_TO_MOD[4]  # idem pr j5
+    q_simu[5] = q_model[5] - OFFSETS_ROB_TO_MOD[5]  # idem pr j6
     return q_simu
 
 
@@ -200,11 +200,11 @@ def q_simu_to_q_model(q_simu):
     # Conversion des angles de la simulation vers les angles du modèle
     q_model = np.zeros_like(q_simu, dtype=float) # duplique q_simu mais avec des 0
     q_model[0] = q_simu[0] + OFFSETS_ROB_TO_MOD[0] # Rapport pr joint 1
-    q_model[1] = q_simu[1] + OFFSETS_ROB_TO_MOD[0]  # idem pr joint 2
-    q_model[2] = q_simu[2] + OFFSETS_ROB_TO_MOD[0]  # same pr j3
-    q_model[3] = q_simu[3] + OFFSETS_ROB_TO_MOD[0]  # idem pr joint 4
-    q_model[4] = q_simu[4] + OFFSETS_ROB_TO_MOD[0]  # idem pr joint 5
-    q_model[5] = q_simu[5] + OFFSETS_ROB_TO_MOD[0] # égaux
+    q_model[1] = q_simu[1] + OFFSETS_ROB_TO_MOD[1]  # idem pr joint 2
+    q_model[2] = q_simu[2] + OFFSETS_ROB_TO_MOD[2]  # same pr j3
+    q_model[3] = q_simu[3] + OFFSETS_ROB_TO_MOD[3]  # idem pr joint 4
+    q_model[4] = q_simu[4] + OFFSETS_ROB_TO_MOD[4]  # idem pr joint 5
+    q_model[5] = q_simu[5] + OFFSETS_ROB_TO_MOD[5] # égaux
     return q_model
 
 
