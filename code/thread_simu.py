@@ -55,9 +55,6 @@ def init_simulation(gui=True, gravity=-9.81):
     nja = p.getNumJoints(robot) - 3          # les 3 derniers joints sont fixes (cf. URDF)
     control_joints = list(range(nja))        # 6 joints commandables
     ee_index = control_joints[-1] + 1        # repère de l'outil (OT), comme dans thread_simulation.py
-    link_state = p.getLinkState(robot, ee_index)
-    link_pos = link_state[4]
-    link_ori = link_state[5]
     affiche.draw_coordinate_frame([0, 0, 0], [0, 0, 0, 1], length=1.0)  # repère monde
     _repere = _creer_repere_outil()
 

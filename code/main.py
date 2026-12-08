@@ -99,7 +99,7 @@ print("Jacobienne PyBullet :\n", np.round(J_pybullet, 4))
 
 Tij = []
 for i in range(0,6):
-  Tij.append(mgd.mgd(sim.link_state,i,i+1))
+  Tij.append(mgd.mgd(sim.get_q(),i,i+1))
 
 J_analytique = jacobienne.Jacobienne(Tij)
 print("Jacobienne Analytique :\n",np.round(J_analytique, 4))
