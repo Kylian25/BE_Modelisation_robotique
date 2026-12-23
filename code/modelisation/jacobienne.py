@@ -22,7 +22,10 @@ def calculpn(Tij):
     return Pn,Zn
 
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> main
 def Jacobienne(Tij):
     Pn,zn=calculpn(Tij)
     J=np.zeros((6,6))
