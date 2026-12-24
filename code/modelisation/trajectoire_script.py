@@ -6,33 +6,36 @@ import numpy as np
 import matplotlib.pyplot as plt  
 
 # %%
-A = np.array([0,0,5]) 
-B = np.array([1,-2,-1])
-Va = np.array([0.5,0.5,0.5])
-Vb = np.array([0.5,0,0.5])
+A = np.array([0.32,0.02,0.9]) 
+B = np.array([0.9,0.02,0.1])
+Va = np.array([0,0,0])
+Vb = np.array([0,0,0])
 Ka = np.array([0,0,0])
 Kb = np.array([0,0,0])
 
-tf = 3 #s
+tf = 2 #s
 t = np.linspace(0,tf,tf*100)
 
 # %%
-def calcul_coeffs(a,b,va,vb,ka,kb,tf):
-    """
-    Calcul des coefficients ai afin de déterminer les équations de trajectoire
-    - Input : parametres rentrés par l'utilisateur (en x,y ou z)
-    - output : retourne les coefficients    
-    """
-    a0,a1,a2 = a, va, ka/2
-    
-    D = np.array(([tf**3,tf**4,tf**5], [3*tf**2, 4*tf**3, 5*tf**4], [6*tf, 12*tf**2, 20*tf**3]))
-    D_inv = np.linalg.inv(D)
-    F = np.array([b-a0-a1*tf-a2*tf**2, vb-a1-a2*tf, kb-ka])
+def calcul_coeffs(a, b, va, vb, ka, kb, tf):
 
-    coeffs_suivants = D_inv @ F
-    a3,a4,a5 = coeffs_suivants[0], coeffs_suivants[1], coeffs_suivants[2]
+    a0, a1, a2 = a, va, ka / 2
 
-    return a0,a1,a2,a3,a4,a5
+    D = np.array([
+        [tf**3,   tf**4,    tf**5],
+        [3*tf**2, 4*tf**3,  5*tf**4],
+        [6*tf,    12*tf**2, 20*tf**3]
+    ])
+
+    F = np.array([
+        b - a0 - a1*tf - a2*tf**2,
+        vb - a1 - 2*a2*tf,
+        kb - ka
+    ])
+
+    a3, a4, a5 = np.linalg.solve(D, F)
+
+    return a0, a1, a2, a3, a4, a5
 
 def calcul_equations(c,t):
     """
@@ -124,13 +127,13 @@ def plot_traj(A,B,Va,Vb,Ka,Kb,temps,tf):
 
 
 # %%
+plot_traj(A,B,Va,Vb,Ka,Kb,t,tf)
 
 # %%
 position, vitesse, acceleration = traj(A,B,Va,Vb,Ka,Kb,t,tf)
 
-def plot_courbes_traj(pos, vit, accel):
+def plot_courbes_traj(pos, vit, accel, t):
 
-    t = np.linspace(0,len(pos[0])/100, len(pos[0]))
 
     plt.figure(figsize=(8,8))
     # X
@@ -187,11 +190,11 @@ def plot_courbes_traj(pos, vit, accel):
     #plt.tight_layout()
     plt.show()
 
+plot_courbes_traj(position, vitesse, acceleration, t)
 
 # %%
-def plot_courbes_traj_stack(pos, vit, accel):
+def plot_courbes_traj_stack(pos, vit, accel, t):
 
-    t = np.linspace(0,len(pos[0])/100, len(pos[0]))
 
     plt.figure()
     # X
@@ -225,5 +228,20 @@ def plot_courbes_traj_stack(pos, vit, accel):
     plt.show()
 
 
+plot_courbes_traj_stack(position, vitesse, acceleration, t)
+
+# %%
+def plot_vitesse_OT(vit, t):
+
+    vit_OT = np.sqrt(vit[0]**2 + vit[1]**2 + vit[2]**2)
+
+    plt.figure()
+    plt.plot(t,vit_OT, label='Vitesse de l\'OT')
+    plt.xlabel("temps (s)")
+    plt.grid()
+    plt.legend()
+    plt.show()
+
+plot_vitesse_OT(vitesse, t)
 
 

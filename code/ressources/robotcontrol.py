@@ -66,7 +66,7 @@ def setJointPosition(robot_id, control_joints, position, kp=1.0, kv=1.0):
 #    frame_ee = affiche.update_joint_frame(robot_id,6 ,frame_ee)
 ########################################################################
 def Position(robId, controllable_joints, position):
-    print('Joint position controller')
+    #print('Joint position controller')
     EPSILON = 0.001 # erreur <0.06 deg par axe
     KP_JOINT= [0.1,0.2,0.3,1,1,1]
     KD_JOINT= [1,1,1,1,1,1]
@@ -80,11 +80,11 @@ def Position(robId, controllable_joints, position):
     i=1
     current_q = getJointStates(robId, controllable_joints)
     tfin = check_joint_equality(current_q[0], position, EPSILON)
-    print("Tfin=",tfin)
+    #print("Tfin=",tfin)
     while i<1000 and not tfin:
         p.stepSimulation()
         i=i+1
-        print("i=",i)
+        #print("i=",i)
         # Récupération de la position articulaire actuelle
         current_q = getJointStates(robId, controllable_joints)
         tfin = check_joint_equality(current_q[0], position, EPSILON)
