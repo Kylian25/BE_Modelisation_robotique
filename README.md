@@ -11,4 +11,5 @@ Les paramètres de génération de trajectoire (positions, vitesses et accélér
 ### Démonstration
 
 La simulation par défaut montre le robot poussant un cube rouge avec une consigne de vitesse finale suivant l'axe X et une durée théorique de trajectoire de 1,5 s. 
+
 <img width="426" height="240" alt="demo_robot" src="https://github.com/user-attachments/assets/3f98de9e-ed66-4b2e-a68f-5a0c65e9c256" />
